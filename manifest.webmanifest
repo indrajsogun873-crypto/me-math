@@ -1,0 +1,19 @@
+{
+  "name": "ME MATH — Zero to Hero",
+  "short_name": "ME MATH",
+  "description": "Hindi-English Maths learning game with levels, XP, coins and practice modes.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1020",
+  "theme_color": "#10172a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

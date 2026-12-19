@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10172a">
+<meta name="description" content="ME MATH — Zero to Hero Maths Adventure">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ME MATH — Zero to Hero</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#141f35;--panel2:#202e49;--line:#304361;--blue:#438cff;--gold:#ffd166;--green:#37d996;--pink:#ff718d;--muted:#aab8ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3155 0,#0a1020 58%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f6f8fc;min-height:100vh}main{max-width:650px;margin:auto;padding:14px 13px 36px}.hero,.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#172640,#111a2d);padding:17px;box-shadow:0 12px 35px #0003}.brand{display:flex;justify-content:space-between;align-items:center;gap:8px}.brand strong{letter-spacing:1px}.tag{font-size:11px;font-weight:800;border-radius:30px;padding:6px 10px;background:#174d3c;color:#9af3c5}h1{color:var(--gold);font-size:29px;margin:15px 0 3px}h2{font-size:21px;margin:12px 0 2px}.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px}.stat{background:#263751;border-radius:13px;padding:9px}.stat b{display:block;color:var(--gold);font-size:20px}.stat span{font-size:10px;color:#c5d0e1}.barbg{height:8px;background:#35445e;border-radius:10px;overflow:hidden;margin-top:7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2bc98a,#9ae6b4)}.panel{margin-top:13px;background:#141f35}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.pill{border-radius:20px;background:#203d64;color:#a9d0ff;padding:6px 10px;font-size:11px;font-weight:800}.question{font-size:clamp(26px,7vw,36px);font-weight:850;text-align:center;padding:23px 4px 15px;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer,button{font:inherit;border:0;border-radius:13px;padding:13px;font-weight:750}.answer{background:#202e49;color:#fff;border:1px solid #3a506f;text-align:left}.answer.sel{border:2px solid #65a5ff;background:#17385e}.answer.good{background:#124b38;border-color:var(--green)}.answer.bad{background:#512638;border-color:var(--pink)}button{cursor:pointer}.primary{width:100%;margin-top:12px;background:linear-gradient(90deg,#2879ef,#6758e9);color:white}.secondary{width:100%;margin-top:8px;background:#263751;color:white}.feedback{margin-top:12px;padding:13px;border-radius:13px;background:#202e49;line-height:1.5;font-size:14px}.hidden{display:none!important}.worlds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.world{padding:10px;border-radius:12px;background:#1b2b44;font-size:12px}.world.lock{opacity:.55}.world b{display:block;margin-bottom:3px}.tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tools button{background:#263751;color:#e8efff;font-size:12px;padding:9px 11px}.smallnote{text-align:center;color:#8494ad;font-size:11px;margin:17px 4px}.input{width:100%;padding:12px;border:1px solid #465a79;border-radius:12px;background:#0d1729;color:white;font-size:16px}.choicebar{display:flex;gap:7px;flex-wrap:wrap}.choicebar button{flex:1;background:#263751;color:white;font-size:12px}.choicebar button.active{background:#245eaa}.streak{color:#ffcf70;font-weight:800}
+</style>
+</head>
+<body><main>
+<header class="hero">
+ <div class="brand"><strong>⚔️ ME MATH</strong><span class="tag">ZERO → HERO</span></div>
+ <h1>Maths को Game बनाओ!</h1><div class="muted">Learn • Train • Level Up | Hindi + English</div>
+ <div class="stats">
+  <div class="stat"><b id="xp">0</b><span>⚡ XP</span></div>
+  <div class="stat"><b id="coins">0</b><span>🪙 Coins</span></div>
+  <div class="stat"><b id="streak">0</b><span>🔥 Streak</span></div>
+  <div class="stat"><b id="accuracy">0%</b><span>🎯 Accuracy</span></div>
+ </div>
+ <div class="row" style="margin-top:15px"><span class="muted">OVERALL MASTERY</span><b id="progressText">0%</b></div><div class="barbg"><div class="bar" id="bar"></div></div>
+</header>
+<section class="panel" id="home">
+ <div class="row"><div><span class="pill">YOUR TRAINING HUB</span><h2>आज का Mission चुनो</h2><div class="muted">पहले समझो, फिर speed बढ़ाओ।</div></div><span style="font-size:35px">🚀</span></div>
+ <div class="tools">
+  <button onclick="startMode('learn')">📘 Learn & Practice</button>
+  <button onclick="startMode('speed')">⏱️ Speed Arena</button>
+  <button onclick="startMode('mixed')">🔥 Mixed Battle</button>
+  <button onclick="startMode('weak')">🧠 Weakness Trainer</button>
+ </div>
+ <h2 style="margin-top:19px">10 Worlds</h2><div class="worlds" id="worlds"></div>
+ <div class="muted" style="margin-top:12px">Tip: रोज़ 15–25 मिनट अभ्यास करो। गलत जवाब आने पर solution पढ़ो और फिर कोशिश करो।</div>
+</section>
+<section class="panel hidden" id="game">
+ <div class="row"><span class="pill" id="modeLabel">LEARN MODE</span><span class="muted" id="counter">1 / 10</span></div>
+ <h2 id="worldTitle">Number Basics</h2><div class="muted" id="topic">जोड़ और घटाव</div>
+ <div class="row" style="margin-top:13px"><span class="muted" id="difficulty">Difficulty: Easy</span><span class="streak" id="streakLive">🔥 0 streak</span></div>
+ <div class="question" id="question">8 + 7 = ?</div>
+ <div class="answers" id="answers"></div>
+ <div id="feedback" class="feedback hidden"></div>
+ <button class="primary" id="submit" disabled>CHECK ANSWER</button>
+ <button class="secondary" id="quit">← Training Hub</button>
+</section>
+<section class="panel hidden" id="finish">
+ <div style="font-size:44px;text-align:center">🏆</div><h2 style="text-align:center">MISSION COMPLETE!</h2>
+ <p id="finishText" style="text-align:center"></p><button class="primary" onclick="goHome()">BACK TO HUB</button><button class="secondary" onclick="startMode('mixed')">PLAY MIXED BATTLE AGAIN</button>
+</section>
+<section class="panel"><div class="row"><b>🏅 Badges</b><span class="muted">Keep practising</span></div><div class="worlds" id="badges"></div></section>
+<div class="smallnote">ME MATH • Progress is saved on this device. Offline play works after the first successful online visit.</div>
+</main>
+<script>
+const worlds=[
+ {n:"Number Basics",t:"संख्या, जोड़ और घटाव",d:"Easy"},
+ {n:"Tables & Operations",t:"पहाड़े, गुणा और भाग",d:"Easy → Medium"},
+ {n:"BODMAS & Simplification",t:"क्रम से हल करना",d:"Medium"},
+ {n:"Fractions & Decimals",t:"भिन्न और दशमलव",d:"Medium"},
+ {n:"LCM, HCF & Squares",t:"गुणज, गुणनखंड और वर्ग",d:"Medium"},
+ {n:"Percentage & Ratio",t:"प्रतिशत, अनुपात और औसत",d:"Medium → Hard"},
+ {n:"Profit, Loss & Interest",t:"लाभ-हानि और ब्याज",d:"Hard"},
+ {n:"Time, Work & Speed",t:"समय-कार्य और चाल-दूरी",d:"Hard"},
+ {n:"Algebra & Geometry",t:"समीकरण, कोण और क्षेत्रफल",d:"Hard"},
+ {n:"Champion Arena",t:"Advanced mixed exam practice",d:"Expert"}
+];
+let save=JSON.parse(localStorage.getItem("memath-save")||'{"xp":0,"coins":0,"correct":0,"attempts":0,"streak":0,"best":0,"unlocked":0,"wrong":[]}');
+let mode="learn",queue=[],qi=0,selected=-1,locked=false,session={right:0,attempts:0,streak:0};
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("memath-save",JSON.stringify(save))}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function q(text,opts,ans,why,topic,level){return {text,opts:opts.map(String),ans:String(ans),why,topic,level}}
+function makeQuestion(w){
+ let a,b,c,ans,opts,correct,why;
+ switch(w){
+ case 0:
+  a=rand(8,99);b=rand(3,70);if(Math.random()<.5){correct=a+b;return q(`${a} + ${b} = ?`,[correct-2,correct,correct+3,correct+8],correct,`${a} + ${b} = ${correct}`,"Addition","Easy")}
+  if(a<b)[a,b]=[b,a];correct=a-b;return q(`${a} − ${b} = ?`,[correct+2,correct,correct-1,correct+5],correct,`${a} − ${b} = ${correct}`,"Subtraction","Easy");
+ case 1:
+  a=rand(3,20);b=rand(3,12);if(Math.random()<.55){correct=a*b;return q(`${a} × ${b} = ?`,[correct-b,correct,correct+a,correct+10],correct,`${a} × ${b} = ${correct}`,"Multiplication","Easy")}
+  correct=a;return q(`${a*b} ÷ ${b} = ?`,[a-2,a,a+2,a+4],a,`${a*b} ÷ ${b} = ${a}`,"Division","Easy");
+ case 2:
+  a=rand(2,12);b=rand(2,9);c=rand(5,30);correct=c+a*b;return q(`${c} + ${a} × ${b} = ?`,[c+a*b+5,correct,c*a+b,correct-3],correct,`BODMAS: पहले ${a} × ${b} = ${a*b}, फिर ${c} + ${a*b} = ${correct}`,"BODMAS","Medium");
+ case 3:
+  a=rand(2,9);correct=`${a}/${a*2}`;return q(`${a}/${a*2} को simplest form में लिखो`,[`${a}/${a*2}`,`1/2`,`1/${a}`,`2/${a*2}`],"1/2",`${a} और ${a*2} दोनों को ${a} से divide करो: 1/2`,"Fractions","Medium");
+ case 4:
+  a=rand(3,12);b=rand(2,10);correct=a*b;return q(`${a} और ${b} का LCM?`,[a+b,correct,a*b+ a,Math.max(a,b)],correct,`${a} के multiples और ${b} के multiples में सबसे छोटा common multiple ${correct} है।`,"LCM","Medium");
+ case 5:
+  a=rand(100,900);b=[10,20,25,50][rand(0,3)];correct=a*b/100;return q(`${a} का ${b}% कितना है?`,[correct/2,correct,correct+10,correct+20],correct,`${a} × ${b} ÷ 100 = ${correct}`,"Percentage","Medium");
+ case 6:
+  a=rand(100,900);b=[5,10,20,25][rand(0,3)];correct=a*b/100;return q(`₹${a} का ${b}% लाभ कितना है?`,[correct+5,correct,correct-5,a+correct],correct,`लाभ = लागत × लाभ% ÷ 100 = ${a} × ${b} ÷ 100 = ${correct}`,"Profit & Loss","Hard");
+ case 7:
+  a=[30,40,45,50,60][rand(0,4)];b=[2,3,4][rand(0,2)];correct=a*b;return q(`${a} km/h की चाल से ${b} घंटे में दूरी?`,[a+b,correct,correct+20,a/b],correct,`दूरी = चाल × समय = ${a} × ${b} = ${correct} km`,"Speed & Distance","Hard");
+ case 8:
+  a=rand(2,12);b=rand(5,18);correct=b-a;return q(`यदि x + ${a} = ${b}, तो x = ?`,[b+a,correct,b,a],correct,`x = ${b} − ${a} = ${correct}`,"Algebra","Hard");
+ default:
+  a=rand(12,30);b=rand(11,25);correct=a*b;return q(`${a} × ${b} = ?`,[correct-20,correct,correct+20,correct+10],correct,`${a} × ${b} = ${correct}. इसे parts में कर सकते हो: ${a} × (${b})`,"Champion Calculation","Expert");
+ }
+}
+function buildQueue(which){let arr=[];if(which==="learn"){let w=Math.min(save.unlocked,9);for(let i=0;i<10;i++)arr.push(makeQuestion(w))}else if(which==="weak"){let bad=save.wrong.slice(-10);if(bad.length){arr=bad.map(x=>({...x,opts:[x.ans,...x.opts.filter(v=>v!==x.ans).slice(0,3)].sort(()=>Math.random()-.5)}))}else{for(let i=0;i<10;i++)arr.push(makeQuestion(Math.min(save.unlocked,9)))}}else{for(let i=0;i<15;i++){let w=which==="speed"?rand(0,Math.min(save.unlocked,9)):rand(0,9);arr.push(makeQuestion(w))}}return arr}
+function stats(){ $("xp").textContent=save.xp;$("coins").textContent=save.coins;$("streak").textContent=save.best;$("accuracy").textContent=save.attempts?Math.round(save.correct/save.attempts*100)+"%":"0%";let p=Math.min(100,Math.round((save.unlocked+1)/10*100));$("progressText").textContent=p+"%";$("bar").style.width=p+"%";$("worlds").innerHTML=worlds.map((w,i)=>`<div class="world ${i>save.unlocked?'lock':''}"><b>${i<=save.unlocked?'🔓':'🔒'} ${i+1}. ${w.n}</b><span class="muted">${w.t}</span><br><span class="muted">${w.d}</span></div>`).join("");$("badges").innerHTML=[["🌱","First steps",save.correct>=1],["🔥","5 streak",save.best>=5],["⚡","100 XP",save.xp>=100],["🏆","50 correct",save.correct>=50]].map(x=>`<div class="world ${x[2]?'':'lock'}"><b>${x[0]} ${x[1]}</b>${x[2]?'Unlocked':'Locked'}</div>`).join("")}
+function startMode(m){mode=m;queue=buildQueue(m);qi=0;session={right:0,attempts:0,streak:0};$("home").classList.add("hidden");$("finish").classList.add("hidden");$("game").classList.remove("hidden");$("modeLabel").textContent={learn:"📘 LEARN & PRACTICE",speed:"⏱️ SPEED ARENA",mixed:"🔥 MIXED BATTLE",weak:"🧠 WEAKNESS TRAINER"}[m];renderQ()}
+function renderQ(){selected=-1;locked=false;let item=queue[qi];$("worldTitle").textContent=item.topic;$("topic").textContent=worlds[Math.min(save.unlocked,9)].t;$("difficulty").textContent="Difficulty: "+item.level;$("counter").textContent=`${qi+1} / ${queue.length}`;$("streakLive").textContent=`🔥 ${session.streak} streak`;$("question").textContent=item.text;$("feedback").classList.add("hidden");$("submit").disabled=true;$("submit").textContent="CHECK ANSWER";$("answers").innerHTML=item.opts.map((v,i)=>`<button class="answer" data-i="${i}">${String.fromCharCode(65+i)}. ${v}</button>`).join("");document.querySelectorAll(".answer").forEach(btn=>btn.onclick=()=>{if(locked)return;selected=+btn.dataset.i;document.querySelectorAll(".answer").forEach(b=>b.classList.toggle("sel",b===btn));$("submit").disabled=false})}
+$("submit").onclick=()=>{let item=queue[qi];if(!locked){locked=true;let ok=item.opts[selected]===item.ans;session.attempts++;save.attempts++;if(ok){session.right++;session.streak++;save.correct++;save.xp+=10+(session.streak>=3?5:0);save.coins+=5;save.best=Math.max(save.best,session.streak);if(session.streak%5===0)save.coins+=10}else{session.streak=0;save.wrong.push(item);save.wrong=save.wrong.slice(-30)}if(mode==="learn"&&ok&&save.unlocked<9)save.unlocked=Math.max(save.unlocked,Math.min(9,Math.floor(save.correct/5)));persist();document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(item.opts[i]===item.ans)b.classList.add("good");else if(i===selected)b.classList.add("bad")});$("feedback").classList.remove("hidden");$("feedback").innerHTML=`<b>${ok?'🎉 सही जवाब!':'📚 सीखने का मौका — सही उत्तर: '+item.ans}</b><br>${item.why}<br><span class="muted">${ok?'+ XP और Coins मिले':'इस सवाल को Weakness Trainer में फिर practice कर सकते हो।'}</span>`;$("submit").textContent=qi===queue.length-1?"FINISH MISSION":"NEXT QUESTION →";stats()}else{qi++;if(qi>=queue.length){$("game").classList.add("hidden");$("finish").classList.remove("hidden");$("finishText").textContent=`तुमने ${session.right}/${session.attempts} सही किए। इस mission में ${session.right*10} XP base मिले। कुल XP ${save.xp} और Coins ${save.coins} हैं।`;stats()}else renderQ()}}
+function goHome(){$("game").classList.add("hidden");$("finish").classList.add("hidden");$("home").classList.remove("hidden");stats()}
+$("quit").onclick=goHome;stats();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
